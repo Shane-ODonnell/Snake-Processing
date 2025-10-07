@@ -1,32 +1,57 @@
 //player Snake
 
 PImage background;
-
-int w = 50;
+boolean paused = true;
+int w;
+int rows = 10;
+Player snake;
+Cell[][] grid;
 
 void setup(){
-  size(500, 500);
-  background(150);
-  
+  size(1000, 1000);
+  w = width/rows;
   background = loadImage("Snake-Board.png");
-  rectMode(CENTER);
+
+  snake = new Player(w, getX(3), getX(5));
+
+  grid = new Cell [rows][rows];
+
+  for(int i = 0; i < rows;  i++){
+    for(int j = 0; j < rows; j++){
+      grid[i][j] = new Cell();
+    }
+  }
+
+  image(background, 0, 0, width, height);
 }
 
 void draw(){
+  snake.show();
+  if(!paused){
   
-  refresh();
- 
+  
+    refresh();
+
+  }//close pause menu
 }
 
 void keyPressed(){
-  //movement();
+  //snake.movement();
+  if(key == 'p')
+    paused = !paused;
 }
 
 void refresh(){
-  background(150);
+  //image(background, 0, 0, width, height);
+  snake.update();
+  snake.show();
 
-  //snake.show();
-  image(background, 0, 0, width, height);
+  for(int i = 0; i < rows; i++){
+    for(int j = 0; j < rows; j++){
+      grid[i][j].show();
+    }
+  }
+
 }
 
 void mousePressed(){
@@ -41,4 +66,8 @@ int getI(int x){
     }
   }
   return -1;
+}
+
+int getX(int i){
+  return i*w;
 }
